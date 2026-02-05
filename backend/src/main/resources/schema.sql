@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS companies (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  company_name VARCHAR(255) NOT NULL,
+  client_name VARCHAR(255),
+  address VARCHAR(500),
+  company_code VARCHAR(50),
+  email VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS parts (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  part_name VARCHAR(255) NOT NULL,
+  part_number VARCHAR(100) NOT NULL,
+  hsn_code VARCHAR(50),
+  status VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS part_stock (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  part_id BIGINT NOT NULL,
+  alert_qty INT DEFAULT 0,
+  quantity INT DEFAULT 0,
+  rate DECIMAL(12,2) DEFAULT 0,
+  group_name VARCHAR(100),
+  FOREIGN KEY (part_id) REFERENCES parts(id)
+);

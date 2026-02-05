@@ -1,0 +1,37 @@
+<div class="dashboard">
+  <header>
+    <h1>ESPL ERP Dashboard</h1>
+    <p>Admin overview for manufacturing operations.</p>
+  </header>
+
+  <section class="kpi-grid">
+    <article class="kpi-card" *ngFor="let kpi of kpis">
+      <h3>{{ kpi.label }}</h3>
+      <span>{{ kpi.value | number }}</span>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2>Active Client Units</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Client</th>
+          <th>Code</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of companies">
+          <td>{{ row.company }}</td>
+          <td>{{ row.client }}</td>
+          <td>{{ row.code }}</td>
+          <td>{{ row.email }}</td>
+          <td><span class="badge">{{ row.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
